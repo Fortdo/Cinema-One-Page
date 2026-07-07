@@ -1,0 +1,12 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        # Reads from your shell / .env at build time. Set VITE_FORMSPREE_ENDPOINT
+        # in a local .env file next to this compose file, or export it.
+        VITE_FORMSPREE_ENDPOINT: ${VITE_FORMSPREE_ENDPOINT:-}
+    image: asme-landing:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
